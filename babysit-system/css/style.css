@@ -1,0 +1,531 @@
+/* ==========================================================================
+   BabySit System - Main Stylesheet (Student Academic Layout)
+   Uses CSS variables, Flexbox, CSS Grid, and responsive media queries.
+   No hero image; uses clean background color and clear card hierarchy.
+   ========================================================================== */
+
+:root {
+    --bg-canvas: white;
+    --bg-card: #ffffff;
+    --bg-subtle: #f4f6f8;
+    --bg-hover: #f9fbfc;
+    --header-bg: #2b3035;
+    --header-text: #ffffff;
+    --nav-link: #e2e7ec;
+
+    --green-primary: #238c2c;
+    --green-hover: #1b6d22;
+    --red-danger: #c0392b;
+    --red-hover: #9e2d21;
+
+    --text-primary: #1f2428;
+    --text-muted: #555e67;
+    --border-color: #cfd6dd;
+    --border-light: #e5e9ed;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 5px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Bar
+   -------------------------------------------------------------------------- */
+.topbar {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    border-bottom: 3px solid var(--green-primary);
+}
+
+.topbar-inner {
+    max-width: 1080px;
+    margin-left: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    
+}
+
+.logo {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: var(--nav-link);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu a:hover {
+    background-color: pink;
+    color: black;
+}
+
+/* --------------------------------------------------------------------------
+   Main Container & Cards / Boxes
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 24px auto;
+    padding: 0 16px;
+    flex: 1;
+}
+
+.box {
+    background-color: var(--bg-card);
+    border: 1px solid black;
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-card);
+    margin-top: 20px;
+}
+
+.box h1 {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.box h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-primary);
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.top-row h2 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.narrow {
+    max-width: 440px;
+    margin: 24px auto;
+}
+
+.subtext {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Flash Messages
+   -------------------------------------------------------------------------- */
+.msg {
+    padding: 11px 15px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.msg-ok {
+    background-color: #e6f4ea;
+    color: #135e29;
+    border-color: #b7dfc2;
+}
+
+.msg-err {
+    background-color: #fdecea;
+    color: #8a1f17;
+    border-color: #f5c2be;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn-green {
+    background-color: var(--green-primary);
+    color: black;
+    border: 1px solid var(--green-primary);
+    padding: 8px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-green:hover {
+    background-color: yellow;
+    border-color: blue;
+    color: black;
+}
+
+.btn-gray {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.btn-gray:hover {
+    background-color: #e6eaee;
+}
+
+.btn-red {
+    background-color: var(--red-danger);
+    color: #ffffff;
+    border: 1px solid var(--red-danger);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.btn-red:hover {
+    background-color: var(--red-hover);
+    border-color: var(--red-hover);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+}
+
+/* --------------------------------------------------------------------------
+   Forms & Inputs
+   -------------------------------------------------------------------------- */
+.form-col {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    color: blue;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: black;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+    width: 100%;
+    padding: 8px 11px;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 2px rgba(35, 140, 44, 0.15);
+}
+
+.chk-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding-top: 6px;
+    cursor: pointer;
+}
+
+.chk-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green-primary);
+    cursor: pointer;
+}
+
+.span-all {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Search Bar & Booking Summary
+   -------------------------------------------------------------------------- */
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.summary {
+    margin-top: 14px;
+    padding: 11px 14px;
+    background-color: var(--bg-subtle);
+    border-left: 4px solid var(--green-primary);
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Tables & Inline Row Actions
+   -------------------------------------------------------------------------- */
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    
+}
+
+.tbl thead th {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.tbl tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+.tbl tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+.inline-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.inline-form select {
+    width: auto;
+    padding: 5px 8px;
+    font-size: 0.85rem;
+}
+
+.act-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.edit-link {
+    color: var(--green-primary);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.88rem;
+}
+
+.edit-link:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.foot {
+    background-color: black;
+    border-top: 1px solid var(--border-color);
+    color:white;
+    text-align: center;
+    padding: 14px 16px;
+    font-size: 1rem;
+    margin-top: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tbl {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .box {
+        padding: 15px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Modal Styles (Add & Edit Babysitter)
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 24, 28, 0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-backdrop.is-open {
+    display: flex;
+}
+
+.modal-card {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 600px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.modal-head h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 1.2rem;
+}
+
+.modal-close-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    font-size: 1.25rem;
+    line-height: 1;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.modal-close-btn:hover {
+    background-color: var(--red);
+    border-color: var(--red);
+    color: red;
+}
