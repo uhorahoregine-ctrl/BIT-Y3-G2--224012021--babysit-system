@@ -1,10 +1,10 @@
-Markdown# Online Baby Sitting Service System
+Online Baby Sitting Service System
 
 A full-stack academic web application where parents search and book babysitters, and sitters manage availability, booking statuses, and records. Built with **Vanilla PHP**, **Vanilla JavaScript**, **HTML5**, **CSS3**, and **MySQL (PDO)** using **PSR-4 autoloading**, a **Front Controller**, and a **3NF relational database**.
 
----
 
-## 1. Student & Project Information
+
+# 1. Student & Project Information
 
 - **Student Name:** UHORAHO REGINE
 - **Registration Number:** 224012021
@@ -12,9 +12,9 @@ A full-stack academic web application where parents search and book babysitters,
 - **Description:** Parents book babysitters; sitters manage availability and payments.
 - **Tech Stack:** HTML5, CSS3 (Flexbox, Grid, CSS Variables, Media Queries), Vanilla JavaScript (DOM, Events, Fetch/AJAX, Debounce, AbortController), Vanilla PHP (Sessions, Front Controller, PSR-4 Autoloading, MVC-style layers, PDO Prepared Statements), and MySQL (InnoDB, utf8mb4, 3NF).
 
----
 
-## 2. System Architecture & Design
+
+# 2. System Architecture & Design
 
 The application follows a **three-tier architecture** separating presentation, application logic, and database persistence:
 
@@ -33,13 +33,11 @@ The application follows a **three-tier architecture** separating presentation, a
     - `bookings.parent_id` uses **`ON DELETE CASCADE`** so deleting a parent automatically removes their related bookings.
     - Trigger `trg_users_after_insert_parent` automatically creates a `parents` profile when a user registers with `role = 'parent'`.
 
----
 
-## 3. Folder Structure & Database Table Structure
+# 3. Folder Structure & Database Table Structure
 
-### Folder Structure
+# Folder Structure
 
-```text
 babysit-system/
 ├── api/
 │   └── search_sitters.php          # JSON API endpoint for live babysitter search
@@ -113,4 +111,4 @@ babysit-system/
 | **TC-09** | Happy Path | Parent books an available sitter (`Jane Doe`, `$15/hr`) for 3 hours on `bookings` | Booking saved in `bookings` with server-calculated `total` (`45.00`) and status `Pending`; booking history updates. | **PASS** |
 
 
-| **TC-10** | Happy Path | Search babysitters by name or starting letter (`?q=J`) on `bookings` | JavaScript `Fetch API` (with debounce and `AbortController`) queries `api/search_sitters.php` and updates table rows without reloading the page. | **PASS** |
+| **TC-10** | Happy Path | Search babysitters by name or starting letter (`?q=J`) on `bookings` | JavaScript `Fetch API` (with debounce and `AbortController`) queries `api/search_sitters.php` and updates table rows without reloading the page. | *PASS** |
